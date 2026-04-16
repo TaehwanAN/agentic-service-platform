@@ -1,6 +1,6 @@
 [project]
-name = "fastapi-standard-platform"
-version = "0.1.0"
+name = "standard-fastapi-platform"
+version = "0.0.1"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -9,4 +9,5 @@ dependencies = [
 ]
 
 [tool.fastapi]
-entrypoint = "references.explain_01_fastapi_class:app"
+# entrypoint = "references.explain_01_fastapi_class:app"
+entrypoint = "src.main:app"
