@@ -18,6 +18,9 @@ class FastAPIBaseSettings(BaseSettings):
     env_prefix="FASTAPI_APP_",
   )
   
+  # 0
+  # host : Annotated[]
+  port : Annotated[int, Field(default=9876, description="Uvicorn bind port")] = 9876
   # 1
   debug: Annotated[bool, Field(default=None, description="Boolean indicating if debug tracebacks should be returned on server errors.")] = None
   

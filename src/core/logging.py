@@ -14,6 +14,7 @@ from structlog.types import EventDict, WrappedLogger
 from core.config.logging_configs import LOGGING_CONFIG
 from core.setting import common_settings, logging_settings
 from core.setting.common_settings import AppEnvironment
+from core.config.logging_configs import LoggingConfigDict
 
 # ════════════════════════════════════════════════
 # 상수 설정
@@ -24,8 +25,6 @@ APP_ENVIRONMENT = common_settings.app_environment
 LOG_LEVEL = logging_settings.level
 LOG_FORMAT = logging_settings.format
 LOG_SAVE_DIR = logging_settings.save_dir
-
-
 
 # ════════════════════════════════════════════════
 # Custom Processor — Sensitive Info Masking
@@ -158,14 +157,12 @@ def setup_logging() -> None:
             root_logger.addHandler(handler)
 
     # Limit External Library Logs
-    for noisy_logger in [
-        "uvicorn.access",
-        "httpcore",
-        "httpx",
-        "openai",
-        "anthropic",
-    ]:
-        logging.getLogger(noisy_logger).setLevel(logging.WARNING)
+    for noisy_logger in LOGGING_CONFIG.get("noisy_loggers",{}):
+      match APP_ENVIRONMENT:
+        case AppEnvironment.DEV:
+          continue
+        case _:
+          logging.getLogger(noisy_logger).setLevel(logging.WARNING)
 
     # ── structlog config ──────────────────────────
     structlog.configure(
