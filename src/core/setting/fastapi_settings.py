@@ -1,6 +1,3 @@
-"""Extracts Environment Level Values from .env or system environment that will be different by environments.
-DevOps team's responsibility."""
-
 from functools import lru_cache
 from typing import Annotated, Any, Self
 from pydantic import AnyHttpUrl, Field, model_validator
@@ -10,7 +7,7 @@ from importlib.metadata import version
 from core.setting.common_settings import _COMMON_CONFIG, load_commonbasesettings
 
 class FastAPIBaseSettings(BaseSettings):
-  """Sets only the parameters of FastAPI class.
+  """Sets the parameters of FastAPI class.
   Default: Production Environment Variables.
   
   Args:
@@ -18,7 +15,7 @@ class FastAPIBaseSettings(BaseSettings):
   """
   model_config = SettingsConfigDict(
     **_COMMON_CONFIG,
-    env_prefix="FASTAPI_",
+    env_prefix="FASTAPI_APP_",
   )
   
   # 1

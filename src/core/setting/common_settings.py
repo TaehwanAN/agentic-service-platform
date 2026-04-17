@@ -33,7 +33,8 @@ class CommonBaseSettings(BaseSettings):
   )
   
   app_environment : Annotated[AppEnvironment, Field(default="PRD", description="Application's environment set. DEV | STG | PRD")] = "PRD"
-
+  app_name : Annotated[str, Field(description="[Required] Application's name")]
+  
 @lru_cache(maxsize=1)
 def load_commonbasesettings() -> CommonBaseSettings:
   """Load only the first instance, and then cache. Later calls will return the same instance.
